@@ -1,6 +1,13 @@
 # Loans24 — AI Contextual Underwriting Engine
 
+**[Slide Deck](https://lokeshverma16.github.io/loans24/slides/slide_01_cover.html)** · **[Visuals & Code Prototype](https://lokeshverma16.github.io/loans24/visuals/index.html)** · **[GitHub](https://github.com/lokeshverma16/loans24)**
+
+![Python](https://img.shields.io/badge/Python-3.10+-blue?style=flat-square) ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen?style=flat-square) ![Status](https://img.shields.io/badge/status-prototype-orange?style=flat-square)
+
+---
+
 ## What this is
+
 A CLI prototype demonstrating a two-stage underwriting architecture
 that solves the thin-file borrower rejection problem in Indian digital
 lending.
@@ -52,34 +59,49 @@ human review based on the weighted confidence score.
 
 ## How to run
 
-From the project directory:
+Clone the repo, then:
 
+```bash
+git clone https://github.com/lokeshverma16/loans24.git
+cd loans24/loans24-underwriting
 python main.py
+```
 
-No dependencies except Python 3.10+ standard library.
+No dependencies except Python 3.10+ standard library. No `pip install` needed.
 
 The CLI prints the gate results, each agent score, the weighted confidence
 score, and the final JSON decision. It also writes the final result to
 `decision_output.json`.
 
-## Output
-Structured JSON decision with confidence score, risk flags,
-positive signals, and a reasoning_summary field for RBI compliance.
+To inspect the output after the run:
 
-Example output fields:
+```bash
+cat decision_output.json
+```
 
-- `borrower_id`
-- `stage_1_gates`
-- `stage_2_scores`
-- `agent_weights`
-- `confidence_score`
-- `decision`
-- `risk_flags`
-- `positive_signals`
-- `recommended_action`
-- `escalate_to_human`
-- `aa_months_used`
-- `reasoning_summary`
+## Sample output
+
+```json
+{
+  "borrower_id": "ARJ_001",
+  "confidence_score": 0.74,
+  "decision": "conditional_approval",
+  "recommended_action": "Approve with income re-verification in 90 days",
+  "escalate_to_human": false,
+  "reasoning_summary": "Strong verified cash flow and low DTI offset below-threshold bureau score."
+}
+```
+
+## Output fields
+
+| Field | Description |
+|-------|-------------|
+| `confidence_score` | Weighted score from 0.0 to 1.0 |
+| `decision` | `instant_approval`, `conditional_approval`, or `human_review` |
+| `risk_flags` | List of signals that reduced the score |
+| `positive_signals` | List of signals that supported approval |
+| `reasoning_summary` | Plain-English audit trail for RBI compliance |
+| `escalate_to_human` | Boolean — triggers manual review queue |
 
 ## Project layout
 
@@ -90,9 +112,9 @@ Example output fields:
 | `stage2_agents.py` | Four scoring agents for cash flow, bureau, stability, obligations |
 | `orchestrator.py` | Confidence calculation, routing, flags, summary, final output |
 | `main.py` | Terminal CLI entrypoint |
-| `README.md` | Project overview |
 
 ## Key design decisions
+
 - KYC is a hard gate, not a scored signal
 - Bureau score contributes 15%, not 100%
 - AA pull: 14 months, not 8 years
@@ -109,7 +131,9 @@ relevant gate or agent. For example, GST filings could improve income
 verification, device fingerprinting could strengthen fraud screening, and
 bank statement categories could make obligation detection more accurate.
 
-This is a demo underwriting engine, not production credit policy or legal
-advice. Real deployments would require live KYC integrations, RBI-aligned
-policy controls, model monitoring, audit storage, consent handling, and
-manual review operations.
+---
+
+> This is a demo underwriting engine, not production credit policy or legal
+> advice. Real deployments would require live KYC integrations, RBI-aligned
+> policy controls, model monitoring, audit storage, consent handling, and
+> manual review operations.
