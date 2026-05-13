@@ -1,0 +1,781 @@
+{
+  "borrower_id": "ARJ_001",
+  "name": "Arjun Sharma",
+  "age": 29,
+  "city": "Bengaluru",
+  "employment_type": "freelancer",
+  "cibil_score": 628,
+  "cibil_details": {
+    "score": 628,
+    "delinquencies": [
+      {
+        "type": "missed_emi",
+        "months_ago": 18,
+        "status": "resolved"
+      }
+    ],
+    "credit_utilisation_pct": 22,
+    "payment_consistency_last_12mo": "clean"
+  },
+  "requested_loan_inr": 75000,
+  "requested_tenure_months": 24,
+  "declared_obligations": [],
+  "transactions": [
+    {
+      "date": "2025-03-03",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-03-05",
+      "type": "debit",
+      "amount": 676.7,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-03-06",
+      "type": "credit",
+      "amount": 17399.11,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-03-08",
+      "type": "debit",
+      "amount": 1048.61,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-03-12",
+      "type": "credit",
+      "amount": 18720.36,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-03-15",
+      "type": "debit",
+      "amount": 1857.81,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-03-19",
+      "type": "debit",
+      "amount": 298.12,
+      "description": "dining"
+    },
+    {
+      "date": "2025-03-23",
+      "type": "credit",
+      "amount": 16381.49,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-03-28",
+      "type": "debit",
+      "amount": 600.62,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-04-04",
+      "type": "credit",
+      "amount": 19389.86,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-04-06",
+      "type": "credit",
+      "amount": 18365.62,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-04-07",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-04-17",
+      "type": "debit",
+      "amount": 441.96,
+      "description": "pharmacy"
+    },
+    {
+      "date": "2025-04-20",
+      "type": "debit",
+      "amount": 1935.13,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-04-21",
+      "type": "debit",
+      "amount": 341.24,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-04-25",
+      "type": "credit",
+      "amount": 18825.81,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-04-25",
+      "type": "debit",
+      "amount": 1192.9,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-04-28",
+      "type": "debit",
+      "amount": 430.72,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-05-02",
+      "type": "credit",
+      "amount": 18733.0,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-05-03",
+      "type": "credit",
+      "amount": 17955.04,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-05-05",
+      "type": "debit",
+      "amount": 989.74,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-05-07",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-05-08",
+      "type": "debit",
+      "amount": 304.8,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-05-14",
+      "type": "debit",
+      "amount": 809.07,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-05-17",
+      "type": "debit",
+      "amount": 334.34,
+      "description": "dining"
+    },
+    {
+      "date": "2025-05-22",
+      "type": "credit",
+      "amount": 17540.53,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-05-29",
+      "type": "debit",
+      "amount": 2873.95,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-06-01",
+      "type": "credit",
+      "amount": 17221.9,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-06-07",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-06-09",
+      "type": "credit",
+      "amount": 17986.42,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-06-10",
+      "type": "credit",
+      "amount": 19865.36,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-06-17",
+      "type": "debit",
+      "amount": 1017.58,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-06-20",
+      "type": "debit",
+      "amount": 1815.8,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-06-20",
+      "type": "debit",
+      "amount": 291.09,
+      "description": "dining"
+    },
+    {
+      "date": "2025-06-22",
+      "type": "debit",
+      "amount": 270.0,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-06-24",
+      "type": "debit",
+      "amount": 138.91,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-07-03",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-07-04",
+      "type": "debit",
+      "amount": 3197.92,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-07-10",
+      "type": "debit",
+      "amount": -384.47,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-07-10",
+      "type": "debit",
+      "amount": 270.0,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-07-12",
+      "type": "credit",
+      "amount": 18284.81,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-07-18",
+      "type": "debit",
+      "amount": 1892.65,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-07-23",
+      "type": "credit",
+      "amount": 16755.14,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-07-28",
+      "type": "credit",
+      "amount": 16875.94,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-07-28",
+      "type": "debit",
+      "amount": 814.47,
+      "description": "dining"
+    },
+    {
+      "date": "2025-08-01",
+      "type": "debit",
+      "amount": 1520.81,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-08-03",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-08-07",
+      "type": "credit",
+      "amount": 18342.24,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-08-07",
+      "type": "debit",
+      "amount": 268.75,
+      "description": "dining"
+    },
+    {
+      "date": "2025-08-10",
+      "type": "debit",
+      "amount": 2569.94,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-08-11",
+      "type": "credit",
+      "amount": 16942.56,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-08-17",
+      "type": "credit",
+      "amount": 17439.18,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-08-20",
+      "type": "debit",
+      "amount": 305.44,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-08-30",
+      "type": "debit",
+      "amount": 785.62,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-09-02",
+      "type": "credit",
+      "amount": 18370.38,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-09-05",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-09-06",
+      "type": "debit",
+      "amount": 3053.44,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-09-12",
+      "type": "debit",
+      "amount": 928.11,
+      "description": "fuel"
+    },
+    {
+      "date": "2025-09-16",
+      "type": "debit",
+      "amount": 1189.01,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-09-19",
+      "type": "credit",
+      "amount": 19703.89,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-09-20",
+      "type": "debit",
+      "amount": 611.16,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-09-22",
+      "type": "credit",
+      "amount": 17163.09,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-09-24",
+      "type": "debit",
+      "amount": 531.18,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-10-06",
+      "type": "debit",
+      "amount": 348.07,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-10-07",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-10-07",
+      "type": "debit",
+      "amount": 2393.3,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-10-13",
+      "type": "credit",
+      "amount": 16806.36,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-10-20",
+      "type": "credit",
+      "amount": 16275.87,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-10-21",
+      "type": "debit",
+      "amount": 535.91,
+      "description": "fuel"
+    },
+    {
+      "date": "2025-10-22",
+      "type": "credit",
+      "amount": 18640.22,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-10-25",
+      "type": "debit",
+      "amount": 1047.93,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-10-26",
+      "type": "debit",
+      "amount": 916.75,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-11-04",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-11-06",
+      "type": "credit",
+      "amount": 14936.81,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-11-07",
+      "type": "credit",
+      "amount": 17215.12,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-11-08",
+      "type": "credit",
+      "amount": 19374.31,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-11-13",
+      "type": "debit",
+      "amount": 1731.24,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-11-14",
+      "type": "debit",
+      "amount": 654.45,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-11-15",
+      "type": "debit",
+      "amount": 839.58,
+      "description": "pharmacy"
+    },
+    {
+      "date": "2025-11-19",
+      "type": "debit",
+      "amount": 695.12,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-11-28",
+      "type": "debit",
+      "amount": 758.25,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-12-04",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2025-12-04",
+      "type": "debit",
+      "amount": 323.84,
+      "description": "pharmacy"
+    },
+    {
+      "date": "2025-12-05",
+      "type": "credit",
+      "amount": 19994.15,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2025-12-08",
+      "type": "credit",
+      "amount": 16524.76,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2025-12-15",
+      "type": "debit",
+      "amount": 2609.79,
+      "description": "grocery"
+    },
+    {
+      "date": "2025-12-15",
+      "type": "debit",
+      "amount": 1269.15,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2025-12-17",
+      "type": "debit",
+      "amount": 588.32,
+      "description": "utilities"
+    },
+    {
+      "date": "2025-12-18",
+      "type": "credit",
+      "amount": 20274.77,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2025-12-31",
+      "type": "debit",
+      "amount": 933.45,
+      "description": "grocery"
+    },
+    {
+      "date": "2026-01-03",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2026-01-04",
+      "type": "debit",
+      "amount": 138.45,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2026-01-14",
+      "type": "credit",
+      "amount": 18333.01,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2026-01-15",
+      "type": "credit",
+      "amount": 16516.41,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2026-01-19",
+      "type": "debit",
+      "amount": 157.61,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2026-01-21",
+      "type": "debit",
+      "amount": 557.64,
+      "description": "grocery"
+    },
+    {
+      "date": "2026-01-24",
+      "type": "debit",
+      "amount": 1399.16,
+      "description": "grocery"
+    },
+    {
+      "date": "2026-01-27",
+      "type": "credit",
+      "amount": 17329.63,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2026-01-31",
+      "type": "debit",
+      "amount": 1574.09,
+      "description": "utilities"
+    },
+    {
+      "date": "2026-02-04",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2026-02-04",
+      "type": "debit",
+      "amount": 473.33,
+      "description": "grocery"
+    },
+    {
+      "date": "2026-02-06",
+      "type": "credit",
+      "amount": 18878.69,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2026-02-09",
+      "type": "debit",
+      "amount": 457.81,
+      "description": "utilities"
+    },
+    {
+      "date": "2026-02-12",
+      "type": "debit",
+      "amount": 518.68,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2026-02-23",
+      "type": "credit",
+      "amount": 17012.58,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2026-02-23",
+      "type": "debit",
+      "amount": 1316.67,
+      "description": "grocery"
+    },
+    {
+      "date": "2026-02-27",
+      "type": "debit",
+      "amount": 431.16,
+      "description": "dining"
+    },
+    {
+      "date": "2026-02-28",
+      "type": "credit",
+      "amount": 19452.11,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2026-03-02",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2026-03-03",
+      "type": "credit",
+      "amount": 18026.97,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2026-03-05",
+      "type": "credit",
+      "amount": 17671.45,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2026-03-06",
+      "type": "debit",
+      "amount": 183.39,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2026-03-07",
+      "type": "debit",
+      "amount": 1627.48,
+      "description": "grocery"
+    },
+    {
+      "date": "2026-03-19",
+      "type": "credit",
+      "amount": 17994.09,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2026-03-19",
+      "type": "debit",
+      "amount": 3077.65,
+      "description": "grocery"
+    },
+    {
+      "date": "2026-03-23",
+      "type": "debit",
+      "amount": 1081.72,
+      "description": "utilities"
+    },
+    {
+      "date": "2026-03-24",
+      "type": "debit",
+      "amount": 265.42,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2026-04-03",
+      "type": "debit",
+      "amount": 25000.0,
+      "description": "rent"
+    },
+    {
+      "date": "2026-04-03",
+      "type": "debit",
+      "amount": 3043.94,
+      "description": "grocery"
+    },
+    {
+      "date": "2026-04-12",
+      "type": "credit",
+      "amount": 17989.79,
+      "description": "Client_Retainer_A"
+    },
+    {
+      "date": "2026-04-14",
+      "type": "debit",
+      "amount": 0.5,
+      "description": "utilities"
+    },
+    {
+      "date": "2026-04-18",
+      "type": "debit",
+      "amount": 429.5,
+      "description": "fuel"
+    },
+    {
+      "date": "2026-04-22",
+      "type": "credit",
+      "amount": 17545.76,
+      "description": "Client_Retainer_B"
+    },
+    {
+      "date": "2026-04-23",
+      "type": "debit",
+      "amount": 270.0,
+      "description": "subscriptions"
+    },
+    {
+      "date": "2026-04-29",
+      "type": "credit",
+      "amount": 16688.51,
+      "description": "Client_Retainer_C"
+    },
+    {
+      "date": "2026-04-29",
+      "type": "debit",
+      "amount": 1221.26,
+      "description": "grocery"
+    }
+  ]
+}

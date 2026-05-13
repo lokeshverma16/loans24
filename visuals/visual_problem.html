@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Problem — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .figure {
+    width: 860px; margin: 0 auto;
+    background: #ffffff;
+    padding: 48px 56px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .overline {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .overline .mark { color: #111; letter-spacing: 0.08em; }
+  .overline .sep { color: #d1d5db; margin: 0 8px; }
+
+  h1 {
+    font-size: 30px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 15px; color: #6b7280; line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 32px 0; }
+
+  /* Two-column body */
+  .body { display: flex; gap: 56px; align-items: flex-start; }
+  .col   { flex: 1; min-width: 0; }
+  .col-rule { width: 1px; background: #e5e7eb; align-self: stretch; }
+
+  .col-label {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 18px;
+  }
+
+  /* Left — rule engine view */
+  .score-line {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .score-num {
+    font-size: 72px; font-weight: 600; color: #111;
+    line-height: 1; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .score-tag {
+    font-size: 14px; color: #6b7280;
+    padding-bottom: 2px;
+  }
+
+  .verdict {
+    border-left: 2px solid #b91c1c;
+    padding: 4px 0 4px 14px;
+    margin: 22px 0;
+  }
+  .verdict .head {
+    font-size: 12px; font-weight: 600;
+    color: #b91c1c;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .verdict p {
+    font-size: 14px; color: #4b5563; line-height: 1.5;
+  }
+
+  .never {
+    font-size: 13px; color: #6b7280; line-height: 1.85;
+  }
+  .never div span { color: #9ca3af; }
+
+  /* Right — actual data view */
+  .data-list { list-style: none; margin-bottom: 22px; }
+  .data-list li {
+    display: flex; align-items: baseline; gap: 14px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 13.5px;
+  }
+  .data-list li:last-child { border-bottom: none; }
+  .data-list li .k {
+    flex-shrink: 0; width: 100px;
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .data-list li .v { color: #111; }
+
+  .verdict-good {
+    border-left: 2px solid #16a34a;
+    padding: 4px 0 4px 14px;
+  }
+  .verdict-good .head {
+    font-size: 12px; font-weight: 600;
+    color: #15803d;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .verdict-good p {
+    font-size: 14px; color: #4b5563; line-height: 1.5;
+  }
+  .verdict-good .conf {
+    color: #15803d; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Caption */
+  .caption {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 12px; color: #9ca3af; line-height: 1.6;
+  }
+  .caption strong { color: #4b5563; font-weight: 600; }
+  .caption .accent { color: #2563eb; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="figure">
+
+  <div class="overline">
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+    <span class="sep">·</span>
+    <span>The Problem</span>
+  </div>
+
+  <h1>Same borrower. Two different system readings.</h1>
+  <p class="subtitle">A thin-file borrower the rule engine cannot read. The data — when actually read — tells a very different story.</p>
+
+  <hr class="rule">
+
+  <div class="body">
+
+    <div class="col">
+      <div class="col-label">What the rule engine sees</div>
+
+      <div class="score-line">
+        <span class="score-num">628</span>
+        <span class="score-tag">CIBIL Score</span>
+      </div>
+
+      <div class="verdict">
+        <div class="head">Auto-rejected</div>
+        <p>Below the 650 threshold. Application stops here.</p>
+      </div>
+
+      <div class="never">
+        <div>Income <span>— never calculated</span></div>
+        <div>DTI <span>— never calculated</span></div>
+        <div>Clients <span>— never identified</span></div>
+        <div>14 months of data <span>— never read</span></div>
+      </div>
+    </div>
+
+    <div class="col-rule"></div>
+
+    <div class="col">
+      <div class="col-label">What the data actually shows</div>
+
+      <ul class="data-list">
+        <li><span class="k">Income</span><span class="v">₹53,700 / month · 14 consecutive months</span></li>
+        <li><span class="k">Clients</span><span class="v">3 recurring sources identified</span></li>
+        <li><span class="k">Variance</span><span class="v">Only 9% — stable</span></li>
+        <li><span class="k">Obligations</span><span class="v">Zero undisclosed · DTI 52.38% verified</span></li>
+        <li><span class="k">Savings</span><span class="v">₹88,000 balance</span></li>
+        <li><span class="k">Bureau</span><span class="v">Single delinquency 18mo ago, resolved</span></li>
+      </ul>
+
+      <div class="verdict-good">
+        <div class="head">Should be: Conditional Approval</div>
+        <p>Weighted confidence <span class="conf">0.72</span> · request one freelance contract.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="caption">
+    <strong>Figure 2.</strong> Legacy systems treat the bureau score as a gate.
+    <span class="accent">Bureau is one signal at 15% weight</span> here — cash flow and obligations together carry 65%
+    of the decision. Same borrower; different reading.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agent Scores — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .figure {
+    width: 860px; margin: 0 auto;
+    background: #ffffff;
+    padding: 48px 56px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .overline {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .overline .mark { color: #111; letter-spacing: 0.08em; }
+  .overline .sep { color: #d1d5db; margin: 0 8px; }
+
+  h1 {
+    font-size: 28px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 15px; color: #6b7280; line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0 18px; }
+
+  /* Table */
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px;
+  }
+  colgroup .col-agent    { width: 28%; }
+  colgroup .col-borrower { width: 16%; }
+  colgroup .col-bar      { width: auto; }
+  colgroup .col-score    { width: 48px; }
+
+  thead th {
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    text-align: left;
+    padding: 0 12px 12px 0;
+    border-bottom: 1px solid #111;
+  }
+  thead th:first-child { padding-left: 0; }
+  thead th:last-child  { text-align: right; padding-right: 0; }
+
+  /* Group rows */
+  .agent-group {
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .agent-group:last-of-type { border-bottom: none; }
+  .agent-group td {
+    padding: 14px 12px;
+    vertical-align: middle;
+  }
+  .agent-group td:first-child { padding-left: 0; }
+  .agent-group td:last-child { padding-right: 0; text-align: right; }
+
+  .agent-cell {
+    line-height: 1.4;
+  }
+  .agent-name { font-size: 14px; font-weight: 600; color: #111; }
+  .agent-weight { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+
+  /* Two stacked sub-rows for bars */
+  .stack {
+    display: flex; flex-direction: column;
+    gap: 8px;
+  }
+  .stack-row {
+    display: flex; align-items: center; gap: 0;
+  }
+  .b-label {
+    font-size: 11px;
+    flex-shrink: 0;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    width: 100%;
+  }
+  .b-label.primary { color: #2563eb; font-weight: 600; }
+  .b-label.reject  { color: #9ca3af; font-weight: 500; }
+
+  .b-track {
+    flex: 1;
+    height: 6px;
+    background: #f3f4f6;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .b-fill { display: block; height: 100%; border-radius: 3px; }
+  .b-fill.primary { background: #2563eb; }
+  .b-fill.reject  { background: #d1d5db; }
+
+  .b-score {
+    width: 44px;
+    text-align: right;
+    font-size: 12px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .b-score.primary { color: #2563eb; }
+  .b-score.reject  { color: #9ca3af; }
+
+  /* Confidence row */
+  .conf-row {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 2px solid #111;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .conf-label {
+    font-size: 13px; font-weight: 600; color: #111;
+    width: 200px; flex-shrink: 0;
+  }
+  .conf-items {
+    flex: 1;
+    display: flex; gap: 56px;
+  }
+  .conf-item {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .conf-borrower {
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .conf-num {
+    font-size: 28px; font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .conf-num.approve { color: #2563eb; }
+  .conf-num.reject  { color: #dc2626; }
+  .pill {
+    display: inline-block;
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+  .pill.green { background: #f0fdf4; color: #15803d; }
+  .pill.red   { background: #fef2f2; color: #b91c1c; }
+
+  /* Caption */
+  .caption {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 12px; color: #9ca3af; line-height: 1.6;
+  }
+  .caption strong { color: #4b5563; font-weight: 600; }
+  .caption .accent { color: #2563eb; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="figure">
+
+  <div class="overline">
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+    <span class="sep">·</span>
+    <span>Scoring Comparison</span>
+  </div>
+
+  <h1>Bureau scores 0.70 — but contributes only 15% of the decision</h1>
+  <p class="subtitle">Two borrowers, four agents. The shift becomes visible when scores are weighted.</p>
+
+  <hr class="rule">
+
+  <table>
+    <colgroup>
+      <col class="col-agent">
+      <col class="col-borrower">
+      <col class="col-bar">
+      <col class="col-score">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Agent</th>
+        <th>Borrower</th>
+        <th>Score</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="agent-group">
+        <td class="agent-cell">
+          <div class="agent-name">Cash Flow Agent</div>
+          <div class="agent-weight">35% weight</div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="b-label primary">ARJ_001</div>
+            <div class="b-label reject">ARJ_REJECT</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="stack-row"><div class="b-track"><span class="b-fill primary" style="width:100%"></span></div></div>
+            <div class="stack-row"><div class="b-track"><span class="b-fill reject"  style="width:17%"></span></div></div>
+          </div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="b-score primary">1.00</div>
+            <div class="b-score reject">0.17</div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="agent-group">
+        <td class="agent-cell">
+          <div class="agent-name">Obligation Agent</div>
+          <div class="agent-weight">30% weight</div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="b-label primary">ARJ_001</div>
+            <div class="b-label reject">ARJ_REJECT</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="stack-row"><div class="b-track"><span class="b-fill primary" style="width:30%"></span></div></div>
+            <div class="stack-row"><div class="b-track"><span class="b-fill reject"  style="width:15%"></span></div></div>
+          </div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="b-score primary">0.30</div>
+            <div class="b-score reject">0.15</div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="agent-group">
+        <td class="agent-cell">
+          <div class="agent-name">Income Stability</div>
+          <div class="agent-weight">20% weight</div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="b-label primary">ARJ_001</div>
+            <div class="b-label reject">ARJ_REJECT</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="stack-row"><div class="b-track"><span class="b-fill primary" style="width:88%"></span></div></div>
+            <div class="stack-row"><div class="b-track"><span class="b-fill reject"  style="width:48%"></span></div></div>
+          </div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="b-score primary">0.88</div>
+            <div class="b-score reject">0.48</div>
+          </div>
+        </td>
+      </tr>
+
+      <tr class="agent-group">
+        <td class="agent-cell">
+          <div class="agent-name">Bureau Agent</div>
+          <div class="agent-weight">15% weight</div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="b-label primary">ARJ_001</div>
+            <div class="b-label reject">ARJ_REJECT</div>
+          </div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="stack-row"><div class="b-track"><span class="b-fill primary" style="width:70%"></span></div></div>
+            <div class="stack-row"><div class="b-track"><span class="b-fill reject"  style="width:24%"></span></div></div>
+          </div>
+        </td>
+        <td>
+          <div class="stack">
+            <div class="b-score primary">0.70</div>
+            <div class="b-score reject">0.24</div>
+          </div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="conf-row">
+    <div class="conf-label">Final Confidence</div>
+    <div class="conf-items">
+      <div class="conf-item">
+        <div class="conf-borrower">ARJ_001</div>
+        <div class="conf-num approve">0.72</div>
+        <div><span class="pill green">Conditional Approval</span></div>
+      </div>
+      <div class="conf-item">
+        <div class="conf-borrower">ARJ_REJECT</div>
+        <div class="conf-num reject">0.24</div>
+        <div><span class="pill red">Human Review</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="caption">
+    <strong>Figure 3.</strong> Bureau Agent is the only agent legacy systems would check.
+    For ARJ_001 it scores 0.70 — strong on its own — but contributes only <span class="accent">0.105</span>
+    to the final 0.72. Cash Flow alone contributes <span class="accent">0.350</span>. Bureau informs the
+    decision; it does not make it.
+  </div>
+
+</div>
+</body>
+</html>

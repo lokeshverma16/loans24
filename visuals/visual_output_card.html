@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Decision Output — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .figure {
+    width: 860px; margin: 0 auto;
+    background: #ffffff;
+    padding: 48px 56px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .overline {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .overline .mark { color: #111; letter-spacing: 0.08em; }
+  .overline .sep { color: #d1d5db; margin: 0 8px; }
+
+  h1 {
+    font-size: 28px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 15px; color: #6b7280; line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+
+  /* Top row */
+  .top-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .borrower-name { font-size: 17px; font-weight: 600; color: #111; line-height: 1.4; }
+  .borrower-meta { font-size: 13px; color: #6b7280; margin-top: 2px; }
+
+  .decision-right { text-align: right; }
+  .conf-num {
+    font-size: 44px; font-weight: 600;
+    color: #2563eb; line-height: 1; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .decision-label {
+    font-size: 11px; font-weight: 600;
+    color: #15803d;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-top: 6px;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+
+  /* Score bars */
+  .bars { margin-bottom: 14px; }
+  .bar-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 6px 0;
+  }
+  .bar-agent {
+    width: 220px;
+    font-size: 13px; color: #4b5563;
+    flex-shrink: 0;
+  }
+  .bar-agent .w { color: #9ca3af; font-size: 12px; margin-left: 4px; }
+  .bar-track {
+    flex: 1;
+    height: 4px; background: #f3f4f6;
+    border-radius: 2px; overflow: hidden;
+  }
+  .bar-fill { display: block; height: 100%; background: #111; }
+  .bar-num {
+    font-size: 13px; font-weight: 600;
+    color: #2563eb;
+    font-variant-numeric: tabular-nums;
+    width: 36px; text-align: right;
+    flex-shrink: 0;
+  }
+
+  .formula {
+    font-size: 12px; color: #6b7280;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+    line-height: 1.6;
+  }
+  .formula strong { color: #2563eb; font-weight: 600; }
+
+  /* Signals row */
+  .signals-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .signal-item {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #4b5563;
+  }
+  .signal-item.flag .glyph { color: #b45309; font-weight: 700; }
+  .signal-item.ok   .glyph { color: #15803d; font-weight: 700; }
+  .signal-item .glyph { display: inline-block; width: 16px; }
+
+  /* Info grid */
+  .info-grid {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .info {
+    padding-left: 12px;
+    border-left: 1px solid #e5e7eb;
+  }
+  .info .k {
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 4px;
+  }
+  .info .v { font-size: 13px; color: #111; font-weight: 500; line-height: 1.45; }
+
+  /* Reasoning */
+  .reasoning {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+  }
+  .reasoning .lbl {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 8px;
+  }
+  .reasoning p {
+    font-size: 13px; color: #4b5563; line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* Caption */
+  .caption {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 12px; color: #9ca3af; line-height: 1.6;
+  }
+  .caption strong { color: #4b5563; font-weight: 600; }
+  .caption code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    color: #4b5563; font-size: 11.5px;
+    background: #f9fafb; padding: 1px 5px; border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<div class="figure">
+
+  <div class="overline">
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+    <span class="sep">·</span>
+    <span>Decision Output · ARJ_001</span>
+  </div>
+
+  <h1>What the engine returns</h1>
+  <p class="subtitle">A single decision object — auditable, explainable, and weighted across four signals.</p>
+
+  <hr class="rule">
+
+  <!-- Top row -->
+  <div class="top-row">
+    <div>
+      <div class="borrower-name">ARJ_001 · Arjun Sharma</div>
+      <div class="borrower-meta">CIBIL 628 · ₹75,000 · 24 months</div>
+    </div>
+    <div class="decision-right">
+      <div class="conf-num">0.72</div>
+      <div class="decision-label">Conditional Approval</div>
+    </div>
+  </div>
+
+  <div class="section-label">Stage 2 Scores</div>
+
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bar-agent">Cash Flow Agent<span class="w">· 35%</span></div>
+      <div class="bar-track"><span class="bar-fill" style="width:100%"></span></div>
+      <div class="bar-num">1.00</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-agent">Income Stability<span class="w">· 20%</span></div>
+      <div class="bar-track"><span class="bar-fill" style="width:88%"></span></div>
+      <div class="bar-num">0.88</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-agent">Bureau Agent<span class="w">· 15%</span></div>
+      <div class="bar-track"><span class="bar-fill" style="width:70%"></span></div>
+      <div class="bar-num">0.70</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-agent">Obligation Agent<span class="w">· 30%</span></div>
+      <div class="bar-track"><span class="bar-fill" style="width:30%"></span></div>
+      <div class="bar-num">0.30</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    (1.00 × 0.35) + (0.88 × 0.20) + (0.70 × 0.15) + (0.30 × 0.30) = <strong>0.72</strong>
+  </div>
+
+  <!-- Signals -->
+  <div class="signals-row">
+    <div>
+      <div class="section-label">Risk Flags</div>
+      <div class="signal-item flag"><span class="glyph">!</span>CIBIL 628 — single delinquency, 18mo resolved</div>
+      <div class="signal-item flag"><span class="glyph">!</span>Verified DTI 52.38% — elevated (rent included)</div>
+    </div>
+    <div>
+      <div class="section-label">Positive Signals</div>
+      <div class="signal-item ok"><span class="glyph">✓</span>Stable income ₹53.7k / mo</div>
+      <div class="signal-item ok"><span class="glyph">✓</span>3 identified recurring clients</div>
+      <div class="signal-item ok"><span class="glyph">✓</span>No undisclosed obligations</div>
+      <div class="signal-item ok"><span class="glyph">✓</span>14 consecutive months of data</div>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="info-grid">
+    <div class="info">
+      <div class="k">Recommended Action</div>
+      <div class="v">Request freelance contract</div>
+    </div>
+    <div class="info">
+      <div class="k">Escalate to Human</div>
+      <div class="v">No</div>
+    </div>
+    <div class="info">
+      <div class="k">AA Data Used</div>
+      <div class="v">14 months · one-time consent</div>
+    </div>
+  </div>
+
+  <!-- Reasoning -->
+  <div class="reasoning">
+    <div class="lbl">reasoning_summary &nbsp;·&nbsp; RBI compliance log</div>
+    <p>
+      Stage 1 gates: all passed. Bureau score 628 treated as weighted signal — single
+      delinquency 18 months ago, resolved, clean since. Cash Flow Agent: stable income
+      ₹53.7k/mo from 3 identified clients over 14 months. Obligation Agent: no undisclosed
+      EMIs detected, verified DTI 52.38%. Confidence 0.72 — Conditional Approval. Compliance
+      log retained for RBI audit.
+    </p>
+  </div>
+
+  <div class="caption">
+    <strong>Figure 5.</strong> The full decision object is written to
+    <code>decision_output.json</code> after every run. Bureau contributes 15%, not 100%.
+    KYC is a gate. CIBIL is a signal.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prototype Output — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ebecef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    width: 960px; height: 540px;
+    background: #fff;
+    display: flex; flex-direction: column;
+    padding: 24px 56px 18px;
+    overflow: hidden;
+  }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11px; font-weight: 500;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .top .mark { color: #111; letter-spacing: 0.08em; }
+
+  h1 {
+    font-size: 26px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .subtitle { font-size: 13px; color: #6b7280; line-height: 1.5; }
+  .subtitle code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12px; color: #111;
+    background: #f3f4f6;
+    padding: 1px 6px; border-radius: 3px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 14px 0 16px; }
+
+  /* Body */
+  .body {
+    flex: 1; min-height: 0;
+    display: flex; gap: 32px;
+  }
+
+  .col-left  { flex: 1.1; display: flex; flex-direction: column; min-width: 0; }
+  .col-divider { width: 1px; background: #e5e7eb; }
+  .col-right { flex: 1;   display: flex; flex-direction: column; min-width: 0; }
+
+  /* Borrower row */
+  .borrower-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .borrower {
+    font-size: 14px; font-weight: 600; color: #111; line-height: 1.4;
+  }
+  .borrower small {
+    display: block;
+    font-size: 12px; color: #9ca3af; font-weight: 500;
+    margin-top: 2px;
+  }
+  .conf-block { text-align: right; }
+  .conf-num   {
+    font-size: 30px; font-weight: 600;
+    color: #2563eb; line-height: 1; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .conf-tag {
+    font-size: 10px; font-weight: 600;
+    color: #15803d;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-top: 4px;
+  }
+
+  /* Score bars */
+  .bars { margin-bottom: 10px; }
+  .bar-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 4px 0;
+  }
+  .bar-label {
+    font-size: 12px; color: #4b5563;
+    width: 48%; flex-shrink: 0;
+  }
+  .bar-label .w { color: #9ca3af; }
+  .bar-track {
+    flex: 1; height: 2px; background: #f3f4f6;
+    overflow: hidden;
+  }
+  .bar-track > span { display: block; height: 100%; background: #111; }
+  .bar-num {
+    font-size: 12px; color: #111; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    width: 32px; text-align: right;
+  }
+
+  .formula {
+    font-size: 11px; color: #9ca3af;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    padding-top: 8px;
+    border-top: 1px solid #f3f4f6;
+  }
+  .formula strong { color: #2563eb; font-weight: 600; }
+
+  .reasoning {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+  }
+  .reasoning .lbl {
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 5px;
+  }
+  .reasoning p {
+    font-size: 12px; color: #4b5563; line-height: 1.55;
+  }
+
+  /* Right column */
+  .section-label {
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 6px;
+  }
+  .signal-item {
+    font-size: 12px;
+    line-height: 1.7; color: #4b5563;
+  }
+  .signal-item.flag .glyph { color: #b45309; }
+  .signal-item.ok .glyph   { color: #15803d; }
+  .signal-item .glyph { display: inline-block; width: 14px; font-weight: 600; }
+
+  .col-rule { border: none; border-top: 1px solid #e5e7eb; margin: 10px 0; }
+
+  .info-grid {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .info-grid .k {
+    color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-size: 10px; font-weight: 600;
+    align-self: center;
+  }
+  .info-grid .v { color: #111; font-weight: 500; }
+
+  /* Footer nav */
+  .nav {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 12px;
+    margin-top: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: #9ca3af;
+  }
+  .nav a { color: #6b7280; text-decoration: none; transition: color .15s; }
+  .nav a:hover { color: #111; }
+  .nav .page { letter-spacing: 0.12em; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="top">
+    <span>06 — Prototype Output</span>
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+  </div>
+
+  <h1>CLI prototype — live decision output</h1>
+  <p class="subtitle">Run <code>python main.py</code> — this is the actual JSON output.</p>
+
+  <hr class="rule">
+
+  <div class="body">
+
+    <div class="col-left">
+
+      <div class="borrower-row">
+        <div class="borrower">
+          ARJ_001 · Arjun Sharma
+          <small>CIBIL 628 · ₹75,000 · 24 months</small>
+        </div>
+        <div class="conf-block">
+          <div class="conf-num">0.72</div>
+          <div class="conf-tag">Conditional Approval</div>
+        </div>
+      </div>
+
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bar-label">Cash Flow Agent <span class="w">· 35%</span></div>
+          <div class="bar-track"><span style="width:100%"></span></div>
+          <div class="bar-num">1.00</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Income Stability <span class="w">· 20%</span></div>
+          <div class="bar-track"><span style="width:88%"></span></div>
+          <div class="bar-num">0.88</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Bureau Agent <span class="w">· 15%</span></div>
+          <div class="bar-track"><span style="width:70%"></span></div>
+          <div class="bar-num">0.70</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Obligation Agent <span class="w">· 30%</span></div>
+          <div class="bar-track"><span style="width:30%"></span></div>
+          <div class="bar-num">0.30</div>
+        </div>
+      </div>
+
+      <div class="formula">
+        (1.00 × 0.35) + (0.88 × 0.20) + (0.70 × 0.15) + (0.30 × 0.30) = <strong>0.72</strong>
+      </div>
+
+      <div class="reasoning">
+        <div class="lbl">reasoning_summary</div>
+        <p>
+          Bureau 628 scored as signal — single delinquency 18mo ago, resolved.
+          Cash flow ₹53.7k/mo, 3 clients, 14 months. No undisclosed EMIs.
+          DTI 52.38%. Compliance log retained for RBI audit.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-divider"></div>
+
+    <div class="col-right">
+
+      <div class="section-label">Risk flags</div>
+      <div class="signal-item flag"><span class="glyph">!</span>CIBIL 628 — single delinquency, 18mo resolved</div>
+      <div class="signal-item flag"><span class="glyph">!</span>Verified DTI 52.38% — elevated</div>
+
+      <hr class="col-rule">
+
+      <div class="section-label">Positive signals</div>
+      <div class="signal-item ok"><span class="glyph">✓</span>Stable income ₹53.7k / mo</div>
+      <div class="signal-item ok"><span class="glyph">✓</span>3 recurring clients identified</div>
+      <div class="signal-item ok"><span class="glyph">✓</span>No undisclosed obligations</div>
+      <div class="signal-item ok"><span class="glyph">✓</span>14 consecutive months of data</div>
+
+      <hr class="col-rule">
+
+      <div class="info-grid">
+        <span class="k">AA Data</span><span class="v">14 months · one-time consent</span>
+        <span class="k">Escalation</span><span class="v">No</span>
+        <span class="k">Stage 1</span><span class="v">All gates passed</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav">
+    <a href="slide_06_income.html">← Income Pattern</a>
+    <span class="page">07 / 08</span>
+    <a href="slide_08_learnings.html">Learnings →</a>
+  </div>
+
+</div>
+<script>
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') location.href = 'slide_08_learnings.html';
+    if (e.key === 'ArrowLeft')  location.href = 'slide_06_income.html';
+  });
+</script>
+</body>
+</html>

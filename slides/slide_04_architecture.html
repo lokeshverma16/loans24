@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Architecture — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ebecef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    width: 960px; height: 540px;
+    background: #fff;
+    display: flex; flex-direction: column;
+    padding: 24px 56px 18px;
+    overflow: hidden;
+  }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11px; font-weight: 500;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .top .mark { color: #111; letter-spacing: 0.08em; }
+
+  h1 {
+    font-size: 26px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .subtitle { font-size: 13px; color: #6b7280; line-height: 1.5; }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 14px 0 18px; }
+
+  /* Body */
+  .body {
+    flex: 1; min-height: 0;
+    display: flex; gap: 40px;
+  }
+  .col-left  { flex: 1.2; display: flex; flex-direction: column; }
+  .col-divider { width: 1px; background: #e5e7eb; }
+  .col-right { flex: 1;   display: flex; flex-direction: column; }
+
+  .label {
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+
+  /* Stage blocks */
+  .stage-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .stage-name {
+    font-size: 13px; font-weight: 600; color: #111;
+  }
+  .stage-tag {
+    font-size: 11px; color: #9ca3af;
+  }
+
+  .gates {
+    display: flex;
+    font-size: 12px;
+  }
+  .gates .g {
+    flex: 1; padding: 7px 8px;
+    border: 1px solid #e5e7eb;
+    color: #111;
+    text-align: center;
+    border-right: none;
+  }
+  .gates .g:last-child { border-right: 1px solid #e5e7eb; }
+
+  .grid2 {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #e5e7eb;
+    border-left: 1px solid #e5e7eb;
+  }
+  .grid2 .a {
+    padding: 9px 11px;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .a-name { font-size: 12.5px; font-weight: 600; color: #111; margin-bottom: 2px; }
+  .a-meta { font-size: 11px; color: #6b7280; }
+  .a-meta .w { color: #9ca3af; }
+  .a-meta .s { color: #2563eb; font-weight: 600; }
+
+  .flow-down {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    margin: 8px 0;
+  }
+
+  .orch {
+    border: 1px solid #111;
+    padding: 9px 14px;
+    text-align: center;
+  }
+  .orch-name { font-size: 13px; font-weight: 600; color: #111; }
+  .orch-score { font-size: 12px; color: #6b7280; margin-top: 2px; }
+  .orch-score .v { color: #2563eb; font-weight: 600; }
+
+  /* Right column — routing */
+  .route {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .route:last-of-type { border-bottom: none; }
+  .route .marker {
+    font-size: 12px; font-weight: 600;
+    width: 92px; flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .route .marker.green  { color: #15803d; }
+  .route .marker.yellow { color: #b45309; }
+  .route .marker.red    { color: #b91c1c; }
+  .route .desc { font-size: 12px; color: #4b5563; line-height: 1.4; }
+  .route .desc small {
+    display: block;
+    color: #9ca3af; font-size: 11px; margin-top: 2px; font-style: italic;
+  }
+
+  .memory {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 12px; color: #6b7280; line-height: 1.5;
+  }
+  .memory strong { color: #111; font-weight: 600; }
+
+  .nav {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 12px;
+    margin-top: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: #9ca3af;
+  }
+  .nav a { color: #6b7280; text-decoration: none; transition: color .15s; }
+  .nav a:hover { color: #111; }
+  .nav .page { letter-spacing: 0.12em; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="top">
+    <span>03 — Architecture</span>
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+  </div>
+
+  <h1>Two-stage underwriting architecture</h1>
+  <p class="subtitle">Hard gates answer legal questions. Scored signals answer the credit question.</p>
+
+  <hr class="rule">
+
+  <div class="body">
+
+    <div class="col-left">
+      <div class="label">The flow</div>
+
+      <div class="stage-head">
+        <span class="stage-name">Stage 1 — Hard Gates</span>
+        <span class="stage-tag">Sequential · any failure stops</span>
+      </div>
+      <div class="gates">
+        <div class="g">Eligibility</div>
+        <div class="g">KYC · Aadhaar</div>
+        <div class="g">Fraud Screen</div>
+      </div>
+
+      <div class="flow-down">↓&nbsp;&nbsp;all passed</div>
+
+      <div class="stage-head">
+        <span class="stage-name">Stage 2 — Parallel Scoring</span>
+        <span class="stage-tag">Four agents · run simultaneously</span>
+      </div>
+      <div class="grid2">
+        <div class="a">
+          <div class="a-name">Cash Flow</div>
+          <div class="a-meta"><span class="w">35%</span> · <span class="s">1.00</span></div>
+        </div>
+        <div class="a">
+          <div class="a-name">Obligation</div>
+          <div class="a-meta"><span class="w">30%</span> · <span class="s">0.30</span></div>
+        </div>
+        <div class="a">
+          <div class="a-name">Income Stability</div>
+          <div class="a-meta"><span class="w">20%</span> · <span class="s">0.88</span></div>
+        </div>
+        <div class="a">
+          <div class="a-name">Bureau</div>
+          <div class="a-meta"><span class="w">15%</span> · <span class="s">0.70</span></div>
+        </div>
+      </div>
+
+      <div class="flow-down">↓&nbsp;&nbsp;weighted aggregate</div>
+
+      <div class="orch">
+        <div class="orch-name">Decision Orchestrator</div>
+        <div class="orch-score">Confidence <span class="v">0.72</span></div>
+      </div>
+    </div>
+
+    <div class="col-divider"></div>
+
+    <div class="col-right">
+      <div class="label">Confidence routing</div>
+
+      <div class="route">
+        <span class="marker green">&gt; 0.90</span>
+        <span class="desc">Instant approval · disburse</span>
+      </div>
+
+      <div class="route">
+        <span class="marker yellow">0.70 – 0.90</span>
+        <span class="desc">
+          Conditional approval · one document
+          <small>← Arjun lands here at 0.72</small>
+        </span>
+      </div>
+
+      <div class="route">
+        <span class="marker red">&lt; 0.70</span>
+        <span class="desc">Human review · AI brief generated</span>
+      </div>
+
+      <div class="memory">
+        <strong>Decision memory loop.</strong>
+        Every outcome improves accuracy, not permissiveness.
+        Bureau stays 15%; cash flow + obligations remain 65%.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav">
+    <a href="slide_03_journey.html">← Journey Comparison</a>
+    <span class="page">04 / 08</span>
+    <a href="slide_05_agents.html">The Four Agents →</a>
+  </div>
+
+</div>
+<script>
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') location.href = 'slide_05_agents.html';
+    if (e.key === 'ArrowLeft')  location.href = 'slide_03_journey.html';
+  });
+</script>
+</body>
+</html>

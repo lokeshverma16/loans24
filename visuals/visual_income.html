@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Income Pattern — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .figure {
+    width: 860px; margin: 0 auto;
+    background: #ffffff;
+    padding: 48px 56px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .overline {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .overline .mark { color: #111; letter-spacing: 0.08em; }
+  .overline .sep { color: #d1d5db; margin: 0 8px; }
+
+  h1 {
+    font-size: 28px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 15px; color: #6b7280; line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+
+  canvas { display: block; width: 748px; height: 320px; }
+
+  /* Stat row below chart */
+  .stats {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .stat {
+    padding-left: 14px;
+  }
+  .stat.blue  { border-left: 2px solid #2563eb; }
+  .stat.amber { border-left: 2px solid #d97706; }
+
+  .stat-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .stat-name {
+    font-size: 14px; font-weight: 600; color: #111;
+  }
+  .stat-name .kind {
+    color: #9ca3af; font-weight: 500;
+    font-size: 11px; letter-spacing: 0.08em;
+    margin-left: 6px;
+    text-transform: uppercase;
+  }
+  .stat-score {
+    font-size: 16px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat.blue  .stat-score { color: #2563eb; }
+  .stat.amber .stat-score { color: #d97706; }
+
+  .stat-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.9;
+  }
+  .stat-row .v { color: #111; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  /* Caption */
+  .caption {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 12px; color: #9ca3af; line-height: 1.6;
+  }
+  .caption strong { color: #4b5563; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="figure">
+
+  <div class="overline">
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+    <span class="sep">·</span>
+    <span>Income Stability</span>
+  </div>
+
+  <h1>14-month income pattern — stability beats average</h1>
+  <p class="subtitle">Both borrowers earn similar amounts in good months. The variance tells the real story.</p>
+
+  <hr class="rule">
+
+  <canvas id="incomeChart" width="748" height="320"></canvas>
+
+  <div class="stats">
+
+    <div class="stat blue">
+      <div class="stat-head">
+        <div class="stat-name">ARJ_001 <span class="kind">Stable retainers</span></div>
+        <div class="stat-score">0.88</div>
+      </div>
+      <div class="stat-row"><span>Average</span><span class="v">₹53,700 / mo</span></div>
+      <div class="stat-row"><span>Variance</span><span class="v">±4.9k &nbsp;(9%)</span></div>
+      <div class="stat-row"><span>Sources</span><span class="v">3 recurring clients</span></div>
+    </div>
+
+    <div class="stat amber">
+      <div class="stat-head">
+        <div class="stat-name">ARJ_REJECT <span class="kind">Irregular gigs</span></div>
+        <div class="stat-score">0.48</div>
+      </div>
+      <div class="stat-row"><span>Average</span><span class="v">₹39,400 / mo</span></div>
+      <div class="stat-row"><span>Variance</span><span class="v">±20.4k &nbsp;(52%)</span></div>
+      <div class="stat-row"><span>Sources</span><span class="v">25+ different projects</span></div>
+    </div>
+
+  </div>
+
+  <div class="caption">
+    <strong>Figure 4.</strong> ARJ_001's worst month (₹51.5k) exceeds ARJ_REJECT's average (₹39.4k).
+    Same income band — completely different risk. The Income Stability Agent reads variance, not just the mean.
+  </div>
+
+</div>
+
+<script>
+window.onload = function () {
+  const canvas = document.getElementById('incomeChart');
+  const ctx    = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  const PAD = { top: 32, right: 100, bottom: 40, left: 50 };
+  const cw = W - PAD.left - PAD.right;
+  const ch = H - PAD.top  - PAD.bottom;
+
+  const months = ['Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25',
+                  'Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26'];
+  const n = months.length;
+  const arj001    = [52.5,56.6,54.2,55.1,51.9,52.7,55.2,51.7,51.5,56.8,52.2,55.3,53.7,52.2];
+  const arjReject = [15,  65,  22,  58,  18,  61,  27,  44,  16,  63,  31,  52,  19,  60  ];
+  const yMax     = 75;
+  const gridVals = [15, 30, 45, 60, 75];
+
+  const xPos = i => PAD.left + (i / (n - 1)) * cw;
+  const yPos = v => PAD.top + ch - (v / yMax) * ch;
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = '#f3f4f6'; ctx.lineWidth = 1;
+  ctx.setLineDash([]);
+  gridVals.forEach(v => {
+    const y = yPos(v);
+    ctx.beginPath();
+    ctx.moveTo(PAD.left, y); ctx.lineTo(PAD.left + cw, y);
+    ctx.stroke();
+  });
+
+  // Y labels
+  ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillStyle = '#9ca3af';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  gridVals.forEach(v => ctx.fillText('₹' + v + 'k', PAD.left - 6, yPos(v)));
+
+  // X labels
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  months.forEach((m, i) => ctx.fillText(m, xPos(i), PAD.top + ch + 8));
+
+  // Baseline
+  ctx.strokeStyle = '#e5e7eb'; ctx.beginPath();
+  ctx.moveTo(PAD.left, PAD.top + ch); ctx.lineTo(PAD.left + cw, PAD.top + ch);
+  ctx.stroke();
+
+  // Reference at ₹40k
+  const refY = yPos(40);
+  ctx.strokeStyle = '#d1d5db'; ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(PAD.left, refY); ctx.lineTo(PAD.left + cw, refY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#9ca3af'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('₹40k threshold', PAD.left + cw + 8, refY);
+
+  // ARJ_001 area fill
+  ctx.beginPath();
+  ctx.moveTo(xPos(0), yPos(arj001[0]));
+  arj001.forEach((v, i) => ctx.lineTo(xPos(i), yPos(v)));
+  ctx.lineTo(xPos(n - 1), PAD.top + ch);
+  ctx.lineTo(xPos(0), PAD.top + ch);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(37,99,235,0.06)';
+  ctx.fill();
+
+  function drawLine(data, color, lw, dash) {
+    ctx.strokeStyle = color; ctx.lineWidth = lw;
+    ctx.lineJoin = 'round'; ctx.setLineDash(dash || []);
+    ctx.beginPath();
+    data.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function drawDots(data, color, r) {
+    ctx.fillStyle = color;
+    data.forEach((v, i) => {
+      ctx.beginPath(); ctx.arc(xPos(i), yPos(v), r, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  drawLine(arjReject, '#d97706', 1.5, [5, 4]);
+  drawDots(arjReject, '#d97706', 3);
+
+  drawLine(arj001, '#2563eb', 2.25, []);
+  drawDots(arj001, '#2563eb', 3.5);
+
+  // Legend top-right
+  const lx = PAD.left + cw - 4, ly = PAD.top + 6, swW = 22, rowH = 18;
+  ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.textBaseline = 'middle';
+
+  let label = 'ARJ_001 — Stable retainers';
+  let tw = ctx.measureText(label).width;
+  let x = lx - tw - swW - 8;
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.25;
+  ctx.beginPath(); ctx.moveTo(x, ly + 5); ctx.lineTo(x + swW, ly + 5); ctx.stroke();
+  ctx.fillStyle = '#4b5563'; ctx.textAlign = 'left';
+  ctx.fillText(label, x + swW + 8, ly + 5);
+
+  label = 'ARJ_REJECT — Irregular gigs';
+  tw = ctx.measureText(label).width;
+  x = lx - tw - swW - 8;
+  ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(x, ly + rowH + 5); ctx.lineTo(x + swW, ly + rowH + 5); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#4b5563';
+  ctx.fillText(label, x + swW + 8, ly + rowH + 5);
+};
+</script>
+</body>
+</html>

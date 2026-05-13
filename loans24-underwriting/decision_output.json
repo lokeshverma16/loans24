@@ -1,0 +1,38 @@
+{
+  "borrower_id": "ARJ_001",
+  "stage_1_gates": {
+    "eligibility": "PASS",
+    "kyc": "PASS",
+    "fraud_screen": "PASS"
+  },
+  "stage_2_scores": {
+    "cash_flow": 1.0,
+    "bureau": 0.6978,
+    "income_stability": 0.8775,
+    "obligation": 0.3
+  },
+  "agent_weights": {
+    "cash_flow": 0.35,
+    "obligation": 0.3,
+    "income_stability": 0.2,
+    "bureau": 0.15
+  },
+  "confidence_score": 0.72,
+  "decision": "CONDITIONAL_APPROVAL",
+  "risk_flags": [
+    "cibil_628_below_standard_threshold",
+    "single_delinquency_18mo_resolved",
+    "high_verified_dti"
+  ],
+  "positive_signals": [
+    "stable_income_53k_per_month",
+    "3_identified_recurring_clients",
+    "income_trend_stable",
+    "no_undisclosed_emi_obligations_detected",
+    "verified_dti_52.38pct"
+  ],
+  "recommended_action": "request_freelance_contract",
+  "escalate_to_human": false,
+  "aa_months_used": 14,
+  "reasoning_summary": "Stage 1 gates: all passed. Bureau score 628 treated as signal: single delinquency 18 months ago resolved. Cash Flow Agent: stable income 53.7k/mo from 3 identified clients over 14 months. Obligation Agent: no undisclosed EMIs, verified DTI 52.38%. Confidence 0.72. CONDITIONAL_APPROVAL. Compliance log retained for RBI audit."
+}

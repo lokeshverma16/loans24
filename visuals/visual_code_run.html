@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CLI Run — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .figure {
+    width: 860px; margin: 0 auto;
+    background: #ffffff;
+    padding: 48px 56px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .overline {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .overline .mark { color: #111; letter-spacing: 0.08em; }
+  .overline .sep { color: #d1d5db; margin: 0 8px; }
+
+  h1 {
+    font-size: 28px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 15px; color: #6b7280; line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+
+  /* Layout columns: code + terminal */
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+
+  /* Code block */
+  .block-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 14px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-bottom: none;
+  }
+  .file {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12px; font-weight: 600;
+    color: #111;
+  }
+  .block-tag {
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+  }
+
+  pre {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 14px 16px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #1f2937;
+    overflow-x: auto;
+    min-height: 100%;
+  }
+
+  /* Python syntax */
+  .py-kw  { color: #7c3aed; font-weight: 500; }
+  .py-fn  { color: #2563eb; }
+  .py-str { color: #15803d; }
+  .py-cm  { color: #9ca3af; font-style: italic; }
+  .py-num { color: #2563eb; font-variant-numeric: tabular-nums; }
+
+  /* Terminal */
+  .terminal {
+    background: #0b1020;
+    border: 1px solid #0b1020;
+    padding: 14px 16px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #cbd5e1;
+    overflow-x: auto;
+    min-height: 100%;
+  }
+  .terminal .prompt { color: #6b7280; }
+  .terminal .cmd    { color: #f3f4f6; }
+  .terminal .hdr    { color: #cbd5e1; font-weight: 600; }
+  .terminal .sep    { color: #475569; }
+  .terminal .ok     { color: #4ade80; }
+  .terminal .fail   { color: #f87171; }
+  .terminal .key    { color: #93c5fd; }
+  .terminal .val    { color: #fbbf24; }
+  .terminal .dim    { color: #6b7280; }
+  .terminal .accent { color: #60a5fa; font-weight: 600; }
+  .terminal .arrow  { color: #6b7280; }
+  .terminal br + br { line-height: 0.4; }
+
+  /* Project structure block */
+  .tree {
+    margin-top: 22px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 16px 22px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.85;
+    color: #4b5563;
+  }
+  .tree .dir { color: #111; font-weight: 600; }
+  .tree .file-name { color: #1f2937; }
+  .tree .note { color: #9ca3af; }
+  .tree .tag {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #2563eb;
+    margin-left: 8px;
+  }
+
+  /* Caption */
+  .caption {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 12px; color: #9ca3af; line-height: 1.6;
+  }
+  .caption strong { color: #4b5563; font-weight: 600; }
+  .caption code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    color: #4b5563; font-size: 11.5px;
+    background: #f9fafb; padding: 1px 5px; border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<div class="figure">
+
+  <div class="overline">
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+    <span class="sep">·</span>
+    <span>Code Prototype · CLI Run</span>
+  </div>
+
+  <h1>The prototype is a CLI — readable, runnable, no dependencies</h1>
+  <p class="subtitle">Python 3.10+, standard library only. The terminal output explains every score and exposes the audit trail.</p>
+
+  <hr class="rule">
+
+  <div class="row">
+
+    <!-- Code -->
+    <div>
+      <div class="block-head">
+        <span class="file">stage2_agents.py</span>
+        <span class="block-tag">Excerpt · Cash Flow Agent</span>
+      </div>
+<pre><span class="py-kw">class</span> <span class="py-fn">CashFlowAgent</span><span class="sep">:</span>
+    <span class="py-str">"""Reads inflows. Returns a score 0.0–1.0 + findings."""</span>
+
+    <span class="py-kw">def</span> <span class="py-fn">score</span>(self, borrower):
+        txns      = borrower[<span class="py-str">"transactions"</span>]
+        inflows   = [t <span class="py-kw">for</span> t <span class="py-kw">in</span> txns <span class="py-kw">if</span> t[<span class="py-str">"type"</span>] == <span class="py-str">"credit"</span>]
+        recurring = group_by_source(inflows)
+        avg_mo    = sum(t[<span class="py-str">"amount"</span>] <span class="py-kw">for</span> t <span class="py-kw">in</span> inflows) / <span class="py-num">14</span>
+        variance  = stdev_pct(inflows)
+
+        score     = <span class="py-fn">scale_to_unit</span>(avg_mo, variance, recurring)
+        <span class="py-kw">return</span> {
+            <span class="py-str">"agent"</span>:     <span class="py-str">"cash_flow"</span>,
+            <span class="py-str">"score"</span>:     <span class="py-fn">round</span>(score, <span class="py-num">4</span>),
+            <span class="py-str">"weight"</span>:    <span class="py-num">0.35</span>,
+            <span class="py-str">"findings"</span>: {
+                <span class="py-str">"avg_monthly_income"</span>: avg_mo,
+                <span class="py-str">"variance_pct"</span>:       variance,
+                <span class="py-str">"recurring_sources"</span>:  <span class="py-fn">len</span>(recurring),
+            },
+        }</pre>
+    </div>
+
+    <!-- Terminal output -->
+    <div>
+      <div class="block-head" style="background:#0b1020;border-color:#0b1020;color:#cbd5e1">
+        <span class="file" style="color:#cbd5e1">~/loans24-underwriting</span>
+        <span class="block-tag" style="color:#6b7280">Terminal · run output</span>
+      </div>
+<pre class="terminal"><span class="prompt">$</span> <span class="cmd">python main.py</span>
+
+<span class="hdr">=======================================================</span>
+  LOANS24 — AI Contextual Underwriting Engine
+<span class="hdr">=======================================================</span>
+
+Processing: Arjun Sharma | CIBIL: 628 | Requested: ₹75,000
+
+<span class="dim">── STAGE 1: HARD GATES ──────────────────────────────</span>
+  <span class="ok">✓</span> Eligibility    <span class="arrow">→</span> PASS
+  <span class="ok">✓</span> KYC            <span class="arrow">→</span> PASS
+  <span class="ok">✓</span> Fraud Screen   <span class="arrow">→</span> PASS
+
+<span class="ok">✓</span> All gates passed. Proceeding to scoring.
+
+<span class="dim">── STAGE 2: PARALLEL SCORING AGENTS ────────────────</span>
+  <span class="key">Cash Flow Agent</span>      <span class="arrow">→</span> <span class="val">1.00</span>
+  <span class="key">Bureau Agent</span>         <span class="arrow">→</span> <span class="val">0.70</span>
+  <span class="key">Income Stability</span>     <span class="arrow">→</span> <span class="val">0.88</span>
+  <span class="key">Obligation Agent</span>     <span class="arrow">→</span> <span class="val">0.30</span>
+
+<span class="dim">── DECISION ORCHESTRATOR ────────────────────────────</span>
+  Weighted confidence score: <span class="accent">0.72</span>
+
+  Decision: <span class="ok">CONDITIONAL_APPROVAL</span>
+  Action:   request_freelance_contract
+  Escalate: false
+
+<span class="ok">✓</span> Output saved to decision_output.json</pre>
+    </div>
+
+  </div>
+
+  <!-- Project tree -->
+  <div class="tree">
+<span class="dir">loans24-underwriting/</span>
+├── <span class="file-name">main.py</span>                  <span class="note">CLI entrypoint · Python stdlib only</span>
+├── <span class="file-name">stage1_gates.py</span>          <span class="note">Eligibility · KYC · Fraud (sequential gates)</span>
+├── <span class="file-name">stage2_agents.py</span>         <span class="note">Cash Flow · Obligation · Stability · Bureau</span>
+├── <span class="file-name">orchestrator.py</span>          <span class="note">Confidence · routing · flags · reasoning</span>
+├── <span class="file-name">borrower_profile.json</span>    <span class="note">14mo AA-style transactions · ARJ_001</span>
+├── <span class="file-name">borrower_profile_reject.json</span> <span class="note">Irregular-gig comparison case</span>
+└── <span class="file-name">decision_output.json</span>     <span class="note">Auditable decision artifact</span> <span class="tag">Generated</span></div>
+
+  <div class="caption">
+    <strong>Figure 7.</strong> Run <code>python main.py</code> for the default profile, or
+    <code>python main.py --profile borrower_profile_reject.json</code> for the
+    comparison case. Both runs write to <code>decision_output.json</code> and print the
+    same structured trace shown above.
+  </div>
+
+</div>
+</body>
+</html>

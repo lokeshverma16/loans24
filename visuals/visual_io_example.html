@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Input → Output — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .figure {
+    width: 860px; margin: 0 auto;
+    background: #ffffff;
+    padding: 48px 56px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .overline {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .overline .mark { color: #111; letter-spacing: 0.08em; }
+  .overline .sep { color: #d1d5db; margin: 0 8px; }
+
+  h1 {
+    font-size: 28px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 15px; color: #6b7280; line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+
+  /* Code block */
+  .block { margin-bottom: 20px; }
+
+  .block-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 14px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-bottom: none;
+  }
+  .file {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12px; font-weight: 600;
+    color: #111;
+  }
+  .file .path { color: #9ca3af; font-weight: 500; }
+  .block-tag {
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+  }
+
+  pre {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 16px 18px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: #1f2937;
+    overflow-x: auto;
+  }
+
+  /* JSON syntax */
+  .k    { color: #1f2937; font-weight: 500; }
+  .s    { color: #15803d; }
+  .n    { color: #2563eb; font-variant-numeric: tabular-nums; }
+  .b    { color: #7c3aed; }
+  .nl   { color: #9ca3af; font-style: italic; }
+  .p    { color: #9ca3af; }
+  .c    { color: #9ca3af; font-style: italic; }
+
+  /* Transformation arrow */
+  .arrow-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px;
+    padding: 8px 0 16px;
+  }
+  .arrow-row .line {
+    flex: 1; height: 1px; background: #e5e7eb;
+    max-width: 200px;
+  }
+  .arrow-row .pill {
+    font-size: 11px; font-weight: 600;
+    color: #6b7280; text-transform: uppercase; letter-spacing: 0.14em;
+    padding: 6px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: #fff;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .arrow-row .pill .ico { color: #2563eb; font-weight: 700; }
+
+  /* Caption */
+  .caption {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 12px; color: #9ca3af; line-height: 1.6;
+  }
+  .caption strong { color: #4b5563; font-weight: 600; }
+  .caption code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    color: #4b5563; font-size: 11.5px;
+    background: #f9fafb; padding: 1px 5px; border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<div class="figure">
+
+  <div class="overline">
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+    <span class="sep">·</span>
+    <span>Code Prototype · JSON I/O</span>
+  </div>
+
+  <h1>How a borrower profile becomes a decision</h1>
+  <p class="subtitle">Input is a borrower profile with 14 months of AA transactions. Output is a single explainable decision object — same shape, every run.</p>
+
+  <hr class="rule">
+
+  <!-- Input -->
+  <div class="block">
+    <div class="block-head">
+      <span class="file">borrower_profile.json <span class="path">· input</span></span>
+      <span class="block-tag">Borrower · 14 months AA data</span>
+    </div>
+<pre><span class="p">{</span>
+  <span class="k">"borrower_id"</span><span class="p">:</span> <span class="s">"ARJ_001"</span><span class="p">,</span>
+  <span class="k">"name"</span><span class="p">:</span> <span class="s">"Arjun Sharma"</span><span class="p">,</span>
+  <span class="k">"age"</span><span class="p">:</span> <span class="n">29</span><span class="p">,</span>
+  <span class="k">"city"</span><span class="p">:</span> <span class="s">"Bengaluru"</span><span class="p">,</span>
+  <span class="k">"employment_type"</span><span class="p">:</span> <span class="s">"freelancer"</span><span class="p">,</span>
+  <span class="k">"cibil_score"</span><span class="p">:</span> <span class="n">628</span><span class="p">,</span>
+  <span class="k">"cibil_details"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"delinquencies"</span><span class="p">:</span> <span class="p">[{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"missed_emi"</span><span class="p">,</span> <span class="k">"months_ago"</span><span class="p">:</span> <span class="n">18</span><span class="p">,</span> <span class="k">"status"</span><span class="p">:</span> <span class="s">"resolved"</span> <span class="p">}],</span>
+    <span class="k">"credit_utilisation_pct"</span><span class="p">:</span> <span class="n">22</span><span class="p">,</span>
+    <span class="k">"payment_consistency_last_12mo"</span><span class="p">:</span> <span class="s">"clean"</span>
+  <span class="p">},</span>
+  <span class="k">"requested_loan_inr"</span><span class="p">:</span> <span class="n">75000</span><span class="p">,</span>
+  <span class="k">"requested_tenure_months"</span><span class="p">:</span> <span class="n">24</span><span class="p">,</span>
+  <span class="k">"declared_obligations"</span><span class="p">:</span> <span class="p">[],</span>
+  <span class="k">"transactions"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span> <span class="k">"date"</span><span class="p">:</span> <span class="s">"2025-03-06"</span><span class="p">,</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"credit"</span><span class="p">,</span> <span class="k">"amount"</span><span class="p">:</span> <span class="n">17399.11</span><span class="p">,</span> <span class="k">"description"</span><span class="p">:</span> <span class="s">"Client_Retainer_A"</span> <span class="p">},</span>
+    <span class="p">{</span> <span class="k">"date"</span><span class="p">:</span> <span class="s">"2025-03-12"</span><span class="p">,</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"credit"</span><span class="p">,</span> <span class="k">"amount"</span><span class="p">:</span> <span class="n">18720.36</span><span class="p">,</span> <span class="k">"description"</span><span class="p">:</span> <span class="s">"Client_Retainer_B"</span> <span class="p">},</span>
+    <span class="p">{</span> <span class="k">"date"</span><span class="p">:</span> <span class="s">"2025-03-23"</span><span class="p">,</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"credit"</span><span class="p">,</span> <span class="k">"amount"</span><span class="p">:</span> <span class="n">16381.49</span><span class="p">,</span> <span class="k">"description"</span><span class="p">:</span> <span class="s">"Client_Retainer_C"</span> <span class="p">},</span>
+    <span class="p">{</span> <span class="k">"date"</span><span class="p">:</span> <span class="s">"2025-03-03"</span><span class="p">,</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"debit"</span><span class="p">,</span>  <span class="k">"amount"</span><span class="p">:</span> <span class="n">25000.00</span><span class="p">,</span> <span class="k">"description"</span><span class="p">:</span> <span class="s">"rent"</span> <span class="p">},</span>
+    <span class="c">// … 14 months of transactions · 3 retainer clients · rent, utilities, groceries</span>
+  <span class="p">]</span>
+<span class="p">}</span></pre>
+  </div>
+
+  <!-- Arrow -->
+  <div class="arrow-row">
+    <span class="line"></span>
+    <span class="pill"><span class="ico">↓</span> python main.py</span>
+    <span class="line"></span>
+  </div>
+
+  <!-- Output -->
+  <div class="block">
+    <div class="block-head">
+      <span class="file">decision_output.json <span class="path">· output</span></span>
+      <span class="block-tag">Decision · auditable</span>
+    </div>
+<pre><span class="p">{</span>
+  <span class="k">"borrower_id"</span><span class="p">:</span> <span class="s">"ARJ_001"</span><span class="p">,</span>
+  <span class="k">"stage_1_gates"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"eligibility"</span><span class="p">:</span> <span class="s">"PASS"</span><span class="p">,</span>
+    <span class="k">"kyc"</span><span class="p">:</span> <span class="s">"PASS"</span><span class="p">,</span>
+    <span class="k">"fraud_screen"</span><span class="p">:</span> <span class="s">"PASS"</span>
+  <span class="p">},</span>
+  <span class="k">"stage_2_scores"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"cash_flow"</span><span class="p">:</span> <span class="n">1.0</span><span class="p">,</span>
+    <span class="k">"bureau"</span><span class="p">:</span> <span class="n">0.6978</span><span class="p">,</span>
+    <span class="k">"income_stability"</span><span class="p">:</span> <span class="n">0.8775</span><span class="p">,</span>
+    <span class="k">"obligation"</span><span class="p">:</span> <span class="n">0.3</span>
+  <span class="p">},</span>
+  <span class="k">"agent_weights"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"cash_flow"</span><span class="p">:</span> <span class="n">0.35</span><span class="p">,</span> <span class="k">"obligation"</span><span class="p">:</span> <span class="n">0.3</span><span class="p">,</span> <span class="k">"income_stability"</span><span class="p">:</span> <span class="n">0.2</span><span class="p">,</span> <span class="k">"bureau"</span><span class="p">:</span> <span class="n">0.15</span> <span class="p">},</span>
+  <span class="k">"confidence_score"</span><span class="p">:</span> <span class="n">0.72</span><span class="p">,</span>
+  <span class="k">"decision"</span><span class="p">:</span> <span class="s">"CONDITIONAL_APPROVAL"</span><span class="p">,</span>
+  <span class="k">"risk_flags"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s">"cibil_628_below_standard_threshold"</span><span class="p">,</span>
+    <span class="s">"single_delinquency_18mo_resolved"</span><span class="p">,</span>
+    <span class="s">"high_verified_dti"</span>
+  <span class="p">],</span>
+  <span class="k">"positive_signals"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s">"stable_income_53k_per_month"</span><span class="p">,</span>
+    <span class="s">"3_identified_recurring_clients"</span><span class="p">,</span>
+    <span class="s">"income_trend_stable"</span><span class="p">,</span>
+    <span class="s">"no_undisclosed_emi_obligations_detected"</span><span class="p">,</span>
+    <span class="s">"verified_dti_52.38pct"</span>
+  <span class="p">],</span>
+  <span class="k">"recommended_action"</span><span class="p">:</span> <span class="s">"request_freelance_contract"</span><span class="p">,</span>
+  <span class="k">"escalate_to_human"</span><span class="p">:</span> <span class="b">false</span><span class="p">,</span>
+  <span class="k">"aa_months_used"</span><span class="p">:</span> <span class="n">14</span><span class="p">,</span>
+  <span class="k">"reasoning_summary"</span><span class="p">:</span> <span class="s">"Stage 1 gates: all passed. Bureau score 628 treated as signal: single delinquency 18 months ago resolved. Cash Flow Agent: stable income 53.7k/mo from 3 identified clients over 14 months. Obligation Agent: no undisclosed EMIs, verified DTI 52.38%. Confidence 0.72. CONDITIONAL_APPROVAL. Compliance log retained for RBI audit."</span>
+<span class="p">}</span></pre>
+  </div>
+
+  <div class="caption">
+    <strong>Figure 6.</strong> The same decision shape is produced for every borrower —
+    <code>stage_1_gates</code>, <code>stage_2_scores</code>, <code>confidence_score</code>,
+    <code>risk_flags</code>, <code>positive_signals</code>, and a human-readable
+    <code>reasoning_summary</code> for the RBI audit trail.
+  </div>
+
+</div>
+</body>
+</html>

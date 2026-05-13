@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learnings — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ebecef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    width: 960px; height: 540px;
+    background: #fff;
+    display: flex; flex-direction: column;
+    padding: 24px 56px 18px;
+    overflow: hidden;
+  }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11px; font-weight: 500;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .top .mark { color: #111; letter-spacing: 0.08em; }
+
+  h1 {
+    font-size: 26px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .subtitle { font-size: 13px; color: #6b7280; line-height: 1.5; }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 14px 0 0; }
+
+  .grid {
+    flex: 1; min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .card {
+    padding: 14px 24px;
+    display: flex; flex-direction: column;
+    border-bottom: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+    overflow: hidden;
+  }
+  .card:nth-child(2),
+  .card:nth-child(4) { border-right: none; padding-right: 0; }
+  .card:nth-child(1),
+  .card:nth-child(3) { padding-left: 0; }
+  .card:nth-child(3),
+  .card:nth-child(4) { border-bottom: none; padding-bottom: 6px; }
+  .card:nth-child(1),
+  .card:nth-child(2) { padding-top: 16px; }
+
+  .card-head {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .num {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+  }
+  .card-title {
+    font-size: 14px; font-weight: 600;
+    color: #111; letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .card-body {
+    font-size: 12px; color: #4b5563; line-height: 1.55;
+    flex: 1;
+  }
+
+  .card-tag {
+    font-size: 10.5px; color: #2563eb;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .card-tag.amber { color: #b45309; }
+  .card-tag.green { color: #15803d; }
+  .card-tag.grey  { color: #6b7280; }
+
+  .nav {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 12px;
+    margin-top: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: #9ca3af;
+  }
+  .nav a { color: #6b7280; text-decoration: none; transition: color .15s; }
+  .nav a:hover { color: #111; }
+  .nav .page { letter-spacing: 0.12em; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="top">
+    <span>07 — Learnings</span>
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+  </div>
+
+  <h1>What I'd build differently at Loans24</h1>
+  <p class="subtitle">Four architectural decisions. Each one is infrastructure, not a feature.</p>
+
+  <hr class="rule">
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-head">
+        <span class="num">01</span>
+        <span class="card-title">Bureau as signal, not gate</span>
+      </div>
+      <p class="card-body">
+        CIBIL still contributes — at 15% weight. It just doesn't veto a borrower with strong cash flow and clean obligations. A one-line policy change with first-order impact on thin-file conversion.
+      </p>
+      <div class="card-tag">Highest impact · lowest effort</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="num">02</span>
+        <span class="card-title">Verified obligations over declared</span>
+      </div>
+      <p class="card-body">
+        Declared obligations can be wrong. Recurring bank debits cannot. Reading the outflow side catches undisclosed EMIs and produces verified DTI — the most predictive number in consumer lending.
+      </p>
+      <div class="card-tag amber">Obligation Agent · 30% weight</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="num">03</span>
+        <span class="card-title">Explainability is compliance</span>
+      </div>
+      <p class="card-body">
+        Every decision must produce a reasoning summary — for RBI audit trails, for human reviewers, for model governance. A system that cannot explain its decisions cannot be governed.
+      </p>
+      <div class="card-tag green">RBI compliance · audit trail</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="num">04</span>
+        <span class="card-title">Consent scope matches signal need</span>
+      </div>
+      <p class="card-body">
+        Navi pulls 8 years of AA history on daily refresh. 14 months is sufficient to read income stability, cash flow, and obligations for most borrowers. Less friction, same signal quality.
+      </p>
+      <div class="card-tag grey">14 months · one-time consent</div>
+    </div>
+
+  </div>
+
+  <div class="nav">
+    <a href="slide_07_output.html">← Prototype Output</a>
+    <span class="page">08 / 08</span>
+    <a href="index.html">Index →</a>
+  </div>
+
+</div>
+<script>
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') location.href = 'index.html';
+    if (e.key === 'ArrowLeft')  location.href = 'slide_07_output.html';
+  });
+</script>
+</body>
+</html>

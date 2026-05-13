@@ -1,0 +1,20 @@
+# Local / private narrative materials (not for the public repo)
+loom_script.md
+notion_deck.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

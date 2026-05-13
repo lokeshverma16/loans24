@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Journey Comparison — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ebecef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    width: 960px; height: 540px;
+    background: #fff;
+    display: flex; flex-direction: column;
+    padding: 24px 56px 18px;
+    overflow: hidden;
+  }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11px; font-weight: 500;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .top .mark { color: #111; letter-spacing: 0.08em; }
+
+  h1 {
+    font-size: 26px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .subtitle { font-size: 13px; color: #6b7280; line-height: 1.5; }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 14px 0 4px; }
+
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 11.5px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  colgroup .col-stage    { width: 14%; }
+  colgroup .col-navi     { width: 30%; }
+  colgroup .col-loans24  { width: 28%; }
+  colgroup .col-friction { width: 28%; }
+
+  thead th {
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: #9ca3af;
+    text-align: left;
+    padding: 6px 12px 5px 12px;
+    border-bottom: 1px solid #111;
+  }
+  thead th:first-child { padding-left: 0; }
+
+  tbody td {
+    padding: 6px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid #f3f4f6;
+    line-height: 1.4;
+    color: #4b5563;
+  }
+  tbody td:first-child {
+    font-weight: 600;
+    color: #111;
+    padding-left: 0;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .friction-none { color: #d1d5db; }
+  .friction-warn { color: #b45309; }
+  .friction-crit { color: #b91c1c; font-weight: 500; }
+
+  .take {
+    margin-top: auto;
+    padding: 12px 0 0;
+    border-top: 1px solid #e5e7eb;
+    font-size: 12.5px; color: #4b5563; line-height: 1.5;
+  }
+  .take strong { color: #111; font-weight: 600; }
+  .take .accent { color: #2563eb; font-weight: 600; }
+
+  .nav {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 12px;
+    margin-top: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: #9ca3af;
+  }
+  .nav a { color: #6b7280; text-decoration: none; transition: color .15s; }
+  .nav a:hover { color: #111; }
+  .nav .page { letter-spacing: 0.12em; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="top">
+    <span>02 — Journey Comparison</span>
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+  </div>
+
+  <h1>Loans24 vs Navi — borrower journey</h1>
+  <p class="subtitle">Both journeys are fast for standard borrowers. The breakdown happens at the same stage in both.</p>
+
+  <hr class="rule">
+
+  <table>
+    <colgroup>
+      <col class="col-stage">
+      <col class="col-navi">
+      <col class="col-loans24">
+      <col class="col-friction">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Stage</th>
+        <th>Navi</th>
+        <th>Loans24</th>
+        <th>Friction</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Onboarding</td>
+        <td>App-based. Video KYC ~6 min. Aadhaar/PAN.</td>
+        <td>Web + Cars24 app. Aadhaar/PAN eKYC.</td>
+        <td class="friction-none">—</td>
+      </tr>
+      <tr>
+        <td>Bank verify</td>
+        <td>Account Aggregator (Finvu). 8-yr history, daily consent.</td>
+        <td>e-NACH mandate. PDF upload fallback.</td>
+        <td class="friction-warn">8-yr AA pull · consent fatigue.</td>
+      </tr>
+      <tr>
+        <td>Underwriting</td>
+        <td>ML model — bureau + AA + device + SMS.</td>
+        <td>Bureau score + NBFC rules. CIBIL ≥ 650.</td>
+        <td class="friction-crit">Bureau as hard gate. Thin files rejected.</td>
+      </tr>
+      <tr>
+        <td>Approval</td>
+        <td>Dynamic offer. Near-instant. Binary.</td>
+        <td>Loan offer post-check. EMI slider.</td>
+        <td class="friction-warn">No nuance — edge cases stall.</td>
+      </tr>
+      <tr>
+        <td>Servicing</td>
+        <td>AISHA bot — ~80% queries autonomous.</td>
+        <td>Phone/email support. Manual.</td>
+        <td class="friction-warn">Every query is a human at scale.</td>
+      </tr>
+      <tr>
+        <td>Collections</td>
+        <td>GenAI voice bots. Predictive segmentation.</td>
+        <td>Credgenics AI. +25% recovery reported.</td>
+        <td class="friction-none">—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="take">
+    <strong class="accent">The underwriting row is the only one worth rebuilding from scratch.</strong>
+    Everything else is optimisation. This is infrastructure.
+  </div>
+
+  <div class="nav">
+    <a href="slide_02_problem.html">← The Problem</a>
+    <span class="page">03 / 08</span>
+    <a href="slide_04_architecture.html">Architecture →</a>
+  </div>
+
+</div>
+<script>
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') location.href = 'slide_04_architecture.html';
+    if (e.key === 'ArrowLeft')  location.href = 'slide_02_problem.html';
+  });
+</script>
+</body>
+</html>

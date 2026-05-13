@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Visuals Index — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 0 32px 56px;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 860px; margin: 0 auto; }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 40px 0 6px;
+    font-size: 11px; font-weight: 500;
+    color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .top .mark { color: #111; letter-spacing: 0.08em; }
+
+  h1 {
+    font-size: 32px; font-weight: 600;
+    color: #111; line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 18px 0 8px;
+  }
+  .lead {
+    font-size: 15px; color: #4b5563; line-height: 1.55;
+    max-width: 580px;
+  }
+
+  /* Section */
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin: 36px 0 14px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid #e5e7eb;
+    border-left: 1px solid #e5e7eb;
+  }
+
+  .card {
+    display: block;
+    padding: 20px 24px;
+    text-decoration: none;
+    color: inherit;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    transition: background 0.15s;
+  }
+  .card:hover { background: #fafafa; }
+
+  .card-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .card-num {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-arrow {
+    font-size: 13px; color: #d1d5db;
+    transition: color 0.15s, transform 0.15s;
+  }
+  .card:hover .card-arrow {
+    color: #2563eb; transform: translateX(2px);
+  }
+  .card-title {
+    font-size: 15px; font-weight: 600;
+    color: #111; letter-spacing: -0.005em;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 12.5px; color: #6b7280; line-height: 1.55;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .card-tag.code { color: #2563eb; }
+
+  /* Footer */
+  .footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: #9ca3af; line-height: 1.6;
+  }
+  .footer .right { text-align: right; }
+  .footer code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    color: #4b5563; font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <span>Product &amp; Engineering Assignment</span>
+    <span class="mark">Loans24 — Cars24 Financial Services</span>
+  </div>
+
+  <h1>Visuals & Code Prototype</h1>
+  <p class="lead">
+    Seven figures supporting the proposal — five concept visuals plus two showing the
+    working Python prototype: terminal run and JSON input/output.
+  </p>
+
+  <!-- Concept visuals -->
+  <div class="section-label">Concept Visuals</div>
+
+  <div class="grid">
+
+    <a class="card" href="visual_problem.html">
+      <div class="card-head">
+        <span class="card-num">Figure 1</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">The Problem</div>
+      <div class="card-desc">Same borrower, two readings — rule engine vs. data.</div>
+      <span class="card-tag">Comparison</span>
+    </a>
+
+    <a class="card" href="visual_architecture.html">
+      <div class="card-head">
+        <span class="card-num">Figure 2</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Architecture</div>
+      <div class="card-desc">Two-stage flow with hard gates, scoring agents, routing.</div>
+      <span class="card-tag">System diagram</span>
+    </a>
+
+    <a class="card" href="visual_scores.html">
+      <div class="card-head">
+        <span class="card-num">Figure 3</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Agent Scores</div>
+      <div class="card-desc">ARJ_001 vs. ARJ_REJECT across all four agents, weighted.</div>
+      <span class="card-tag">Comparison chart</span>
+    </a>
+
+    <a class="card" href="visual_income.html">
+      <div class="card-head">
+        <span class="card-num">Figure 4</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Income Pattern</div>
+      <div class="card-desc">14-month series — stability vs. variance, visualised.</div>
+      <span class="card-tag">Time-series chart</span>
+    </a>
+
+    <a class="card" href="visual_output_card.html">
+      <div class="card-head">
+        <span class="card-num">Figure 5</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Decision Output</div>
+      <div class="card-desc">The full decision card returned by the engine.</div>
+      <span class="card-tag">Output detail</span>
+    </a>
+
+  </div>
+
+  <!-- Code prototype -->
+  <div class="section-label">Code Prototype</div>
+
+  <div class="grid">
+
+    <a class="card" href="visual_io_example.html">
+      <div class="card-head">
+        <span class="card-num">Figure 6</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">JSON Input → Output</div>
+      <div class="card-desc">Borrower profile transformed into auditable decision JSON.</div>
+      <span class="card-tag code">Code prototype</span>
+    </a>
+
+    <a class="card" href="visual_code_run.html">
+      <div class="card-head">
+        <span class="card-num">Figure 7</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">CLI Terminal Run</div>
+      <div class="card-desc">Python source + terminal output from <code>python main.py</code>.</div>
+      <span class="card-tag code">Code prototype</span>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    <span>Each figure renders at 860px wide. Suitable for Notion embedding or screenshotting.</span>
+    <span class="right">Lokesh · NIT Warangal · May 2026</span>
+  </div>
+
+</div>
+</body>
+</html>

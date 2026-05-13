@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slide Index — Loans24 Underwriting Assignment</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 0 32px 56px;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 40px 0 6px;
+    font-size: 11px; font-weight: 500;
+    color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .top .mark { color: #111; letter-spacing: 0.08em; }
+
+  h1 {
+    font-size: 32px; font-weight: 600;
+    color: #111; line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 18px 0 8px;
+  }
+
+  .lead {
+    font-size: 15px; color: #4b5563; line-height: 1.55;
+    max-width: 560px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0 0; }
+
+  /* Section label above grid */
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin: 28px 0 14px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid #e5e7eb;
+    border-left: 1px solid #e5e7eb;
+  }
+
+  .card {
+    display: block;
+    padding: 18px 22px;
+    text-decoration: none;
+    color: inherit;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    transition: background 0.15s;
+  }
+  .card:hover { background: #fafafa; }
+
+  .card-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .card-num {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-arrow {
+    font-size: 13px; color: #d1d5db;
+    transition: color 0.15s, transform 0.15s;
+  }
+  .card:hover .card-arrow {
+    color: #2563eb;
+    transform: translateX(2px);
+  }
+  .card-title {
+    font-size: 15px; font-weight: 600;
+    color: #111; letter-spacing: -0.005em;
+    margin-bottom: 3px;
+  }
+  .card-desc {
+    font-size: 12.5px; color: #6b7280; line-height: 1.5;
+  }
+
+  /* Footer note */
+  .footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: #9ca3af; line-height: 1.6;
+  }
+  .footer .right { text-align: right; }
+  .footer code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    color: #4b5563; font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <span>Product &amp; Engineering Assignment</span>
+    <span class="mark">Loans24 — Cars24 Financial Services</span>
+  </div>
+
+  <h1>AI-Native Contextual Underwriting</h1>
+  <p class="lead">
+    Eight slides on moving bureau score from a hard gate to a weighted signal,
+    and building agents that read what CIBIL cannot.
+  </p>
+
+  <div class="section-label">Slides</div>
+
+  <div class="grid">
+
+    <a class="card" href="slide_01_cover.html">
+      <div class="card-head">
+        <span class="card-num">01</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Cover</div>
+      <div class="card-desc">Title slide and framing.</div>
+    </a>
+
+    <a class="card" href="slide_02_problem.html">
+      <div class="card-head">
+        <span class="card-num">02</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">The Problem</div>
+      <div class="card-desc">A thin-file borrower the rule engine cannot read.</div>
+    </a>
+
+    <a class="card" href="slide_03_journey.html">
+      <div class="card-head">
+        <span class="card-num">03</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Journey Comparison</div>
+      <div class="card-desc">Loans24 vs Navi, stage by stage.</div>
+    </a>
+
+    <a class="card" href="slide_04_architecture.html">
+      <div class="card-head">
+        <span class="card-num">04</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Architecture</div>
+      <div class="card-desc">Hard gates, scoring agents, orchestrator, routing.</div>
+    </a>
+
+    <a class="card" href="slide_05_agents.html">
+      <div class="card-head">
+        <span class="card-num">05</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">The Four Agents</div>
+      <div class="card-desc">What each agent reads, and what it answers.</div>
+    </a>
+
+    <a class="card" href="slide_06_income.html">
+      <div class="card-head">
+        <span class="card-num">06</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Income Pattern</div>
+      <div class="card-desc">Why stability beats average — 14 months of data.</div>
+    </a>
+
+    <a class="card" href="slide_07_output.html">
+      <div class="card-head">
+        <span class="card-num">07</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Prototype Output</div>
+      <div class="card-desc">Live decision JSON from the CLI prototype.</div>
+    </a>
+
+    <a class="card" href="slide_08_learnings.html">
+      <div class="card-head">
+        <span class="card-num">08</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="card-title">Learnings</div>
+      <div class="card-desc">Four architectural decisions worth keeping.</div>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    <span>All slides are 960 × 540 px. Open any slide and use <code>← / →</code> to navigate.</span>
+    <span class="right">Lokesh · NIT Warangal · May 2026</span>
+  </div>
+
+</div>
+<script>
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'Enter') location.href = 'slide_01_cover.html';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Architecture — Loans24 Underwriting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .figure {
+    width: 860px; margin: 0 auto;
+    background: #ffffff;
+    padding: 48px 56px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .overline {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .overline .mark { color: #111; letter-spacing: 0.08em; }
+  .overline .sep { color: #d1d5db; margin: 0 8px; }
+
+  h1 {
+    font-size: 28px; font-weight: 600;
+    color: #111; line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 15px; color: #6b7280; line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .rule { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+
+  /* Stage 1 */
+  .stage-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .stage-name { font-size: 14px; font-weight: 600; color: #111; }
+  .stage-tag { font-size: 12px; color: #9ca3af; }
+
+  .gates {
+    display: flex;
+    font-size: 13px;
+  }
+  .gates .g {
+    flex: 1; padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    color: #111;
+    text-align: center;
+    border-right: none;
+  }
+  .gates .g:last-child { border-right: 1px solid #e5e7eb; }
+  .gates .g small {
+    display: block;
+    font-size: 10px; font-weight: 600;
+    color: #15803d;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* Connectors */
+  .flow {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin: 14px 0;
+  }
+  .flow .arr { font-size: 16px; display: block; margin-bottom: 2px; color: #d1d5db; }
+
+  /* Stage 2 grid */
+  .grid2 {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #e5e7eb;
+    border-left: 1px solid #e5e7eb;
+  }
+  .grid2 .a {
+    padding: 14px 16px;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .a-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .a-name { font-size: 13px; font-weight: 600; color: #111; }
+  .a-weight { font-size: 11px; color: #9ca3af; }
+  .a-bar {
+    height: 2px; background: #f3f4f6; margin: 4px 0;
+    overflow: hidden;
+  }
+  .a-bar > span { display: block; height: 100%; background: #111; }
+  .a-foot {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11px; color: #6b7280;
+  }
+  .a-foot .s { color: #2563eb; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Orchestrator */
+  .orch {
+    border: 1px solid #111;
+    padding: 14px 18px;
+    text-align: center;
+  }
+  .orch-name { font-size: 14px; font-weight: 600; color: #111; }
+  .orch-score { font-size: 13px; color: #6b7280; margin-top: 4px; }
+  .orch-score .v { color: #2563eb; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .orch-notes {
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 11px; color: #9ca3af; line-height: 1.6;
+  }
+
+  /* Routes */
+  .routes {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .route {
+    border-left: 3px solid #d1d5db;
+    padding: 10px 14px;
+  }
+  .route.green  { border-left-color: #16a34a; }
+  .route.yellow { border-left-color: #d97706; }
+  .route.red    { border-left-color: #dc2626; }
+
+  .route-head {
+    font-size: 12px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 2px;
+  }
+  .route.green  .route-head { color: #15803d; }
+  .route.yellow .route-head { color: #b45309; }
+  .route.red    .route-head { color: #b91c1c; }
+
+  .route-desc { font-size: 12px; color: #4b5563; line-height: 1.45; }
+  .route-tag {
+    margin-top: 6px;
+    font-size: 10px;
+    color: #b45309;
+    font-style: italic;
+  }
+
+  /* Memory */
+  .memory {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+    display: flex; gap: 14px;
+    align-items: baseline;
+  }
+  .memory .lbl {
+    font-size: 11px; font-weight: 600;
+    color: #9ca3af; text-transform: uppercase; letter-spacing: 0.14em;
+    flex-shrink: 0;
+  }
+  .memory p {
+    font-size: 13px; color: #4b5563; line-height: 1.55;
+  }
+
+  /* Caption */
+  .caption {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 11.5px; color: #9ca3af; line-height: 1.55;
+  }
+  .caption strong { color: #4b5563; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="figure">
+
+  <div class="overline">
+    <span class="mark">Loans24 — Contextual Underwriting</span>
+    <span class="sep">·</span>
+    <span>Architecture</span>
+  </div>
+
+  <h1>Two-stage underwriting architecture</h1>
+  <p class="subtitle">
+    Hard gates answer legal questions. Scored signals answer the credit question.
+    No single agent — including the bureau — can veto the decision alone.
+  </p>
+
+  <hr class="rule">
+
+  <!-- Stage 1 -->
+  <div class="stage-head">
+    <span class="stage-name">Stage 1 — Hard Gates</span>
+    <span class="stage-tag">Sequential · any failure stops the application</span>
+  </div>
+  <div class="gates">
+    <div class="g">Eligibility<small>PASS</small></div>
+    <div class="g">KYC · Aadhaar eKYC<small>PASS</small></div>
+    <div class="g">Fraud Screen<small>PASS</small></div>
+  </div>
+
+  <div class="flow"><span class="arr">↓</span> all gates passed</div>
+
+  <!-- Stage 2 -->
+  <div class="stage-head">
+    <span class="stage-name">Stage 2 — Parallel Scoring Agents</span>
+    <span class="stage-tag">Four agents · run simultaneously · none is a gate</span>
+  </div>
+  <div class="grid2">
+    <div class="a">
+      <div class="a-head">
+        <span class="a-name">Cash Flow Agent</span>
+        <span class="a-weight">35% weight</span>
+      </div>
+      <div class="a-bar"><span style="width:100%"></span></div>
+      <div class="a-foot"><span>14mo AA transactions</span><span class="s">1.00</span></div>
+    </div>
+    <div class="a">
+      <div class="a-head">
+        <span class="a-name">Obligation Agent</span>
+        <span class="a-weight">30% weight</span>
+      </div>
+      <div class="a-bar"><span style="width:30%"></span></div>
+      <div class="a-foot"><span>Recurring debits vs declared</span><span class="s">0.30</span></div>
+    </div>
+    <div class="a">
+      <div class="a-head">
+        <span class="a-name">Income Stability Agent</span>
+        <span class="a-weight">20% weight</span>
+      </div>
+      <div class="a-bar"><span style="width:88%"></span></div>
+      <div class="a-foot"><span>Source consistency &amp; trend</span><span class="s">0.88</span></div>
+    </div>
+    <div class="a">
+      <div class="a-head">
+        <span class="a-name">Bureau Agent</span>
+        <span class="a-weight">15% weight</span>
+      </div>
+      <div class="a-bar"><span style="width:70%"></span></div>
+      <div class="a-foot"><span>CIBIL as weighted signal</span><span class="s">0.70</span></div>
+    </div>
+  </div>
+
+  <div class="flow"><span class="arr">↓</span> weighted aggregate</div>
+
+  <!-- Orchestrator -->
+  <div class="orch">
+    <div class="orch-name">Decision Orchestrator</div>
+    <div class="orch-score">Weighted confidence: <span class="v">0.72</span></div>
+    <div class="orch-notes">
+      AA timeout → OCR fallback · Conflict → escalate, never resolve silently
+    </div>
+  </div>
+
+  <!-- Routes -->
+  <div class="routes">
+    <div class="route green">
+      <div class="route-head">&gt; 0.90</div>
+      <div class="route-desc">Instant approval · disburse immediately</div>
+    </div>
+    <div class="route yellow">
+      <div class="route-head">0.70 – 0.90</div>
+      <div class="route-desc">Conditional approval · request one document</div>
+      <div class="route-tag">← Arjun lands here at 0.72</div>
+    </div>
+    <div class="route red">
+      <div class="route-head">&lt; 0.70</div>
+      <div class="route-desc">Human review · AI brief generated</div>
+    </div>
+  </div>
+
+  <!-- Memory -->
+  <div class="memory">
+    <span class="lbl">Memory loop</span>
+    <p>Every outcome improves accuracy, not permissiveness. Bureau weight stays 15%; cash flow + obligations remain 65% of the decision.</p>
+  </div>
+
+  <div class="caption">
+    <strong>Figure 1.</strong> The legacy system stops at the bureau gate.
+    This architecture turns the bureau into one of four parallel signals — strong
+    enough to inform a decision, never strong enough to make it alone.
+  </div>
+
+</div>
+</body>
+</html>
